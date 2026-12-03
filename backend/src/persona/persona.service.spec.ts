@@ -7,11 +7,8 @@ import { Persona } from './entities/persona.entity.js';
 import { CreatePersonaDto } from './dto/create-persona.dto.js';
 import { UpdatePersonaDto } from './dto/update-persona.dto.js';
 
-// ---------------------------------------------------------------------------
-// Repositorio simulado: sustituye al Repository<Persona> de TypeORM.
-// Solo incluye los métodos que PersonaService usa realmente.
-// ---------------------------------------------------------------------------
-type FuncionMock = jest.Mock<(...args: any[]) => any>;
+
+type FuncionMock = jest.Mock<(...args: unknown[]) => unknown>;
 type RepositorioMock = {
   create: FuncionMock;
   save: FuncionMock;
@@ -21,14 +18,12 @@ type RepositorioMock = {
   delete: FuncionMock;
 };
 
-// Error con el código que devuelve PostgreSQL (23505 = UNIQUE, 23503 = FOREIGN KEY)
 const errorPostgres = (code: string) => Object.assign(new Error(`error ${code}`), { code });
 
 describe('PersonaService', () => {
   let service: PersonaService;
   let repo: RepositorioMock;
 
-  // Datos de ejemplo
   const id = '550e8400-e29b-41d4-a716-446655440000';
   const dto: CreatePersonaDto = {
     nombres: 'Ana',
@@ -40,7 +35,6 @@ describe('PersonaService', () => {
   const persona: Persona = { id_persona: id, ...dto, telefono: '0991234567', estado: true };
 
   beforeEach(async () => {
-    // Mocks nuevos en cada caso para evitar contaminación entre pruebas
     repo = {
       create: jest.fn(),
       save: jest.fn(),

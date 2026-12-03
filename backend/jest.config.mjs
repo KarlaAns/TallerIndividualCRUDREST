@@ -2,19 +2,20 @@
 // Las pruebas unitarias no necesitan PostgreSQL: el repositorio se sustituye por mocks.
 export default {
   testEnvironment: 'node',
-  rootDir: 'src',
+  rootDir: '.',
+  roots: ['<rootDir>/src'],
   testRegex: '.*\\.spec\\.ts$',
   moduleFileExtensions: ['ts', 'js', 'json'],
   // Los archivos .ts se ejecutan como módulos ES
   extensionsToTreatAsEsm: ['.ts'],
   transform: {
-    '^.+\\.ts$': ['ts-jest', { useESM: true, tsconfig: '<rootDir>/../tsconfig.json' }],
+    '^.+\\.ts$': ['ts-jest', { useESM: true, tsconfig: '<rootDir>/tsconfig.json' }],
   },
   // Los imports relativos terminan en .js (ESM); Jest debe resolverlos al .ts
   moduleNameMapper: {
     '^(\\.{1,2}/.*)\\.js$': '$1',
   },
   // Reporte en backend/coverage (lcov-report/index.html)
-  coverageDirectory: '../coverage',
+  coverageDirectory: 'coverage',
   coverageReporters: ['text', 'lcov', 'json-summary'],
 };
