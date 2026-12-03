@@ -158,7 +158,7 @@ describe('PersonaService', () => {
       // ASSERT
       expect(repo.merge).toHaveBeenCalledWith(expect.objectContaining({ id_persona: id }), cambios);
       expect(repo.save).toHaveBeenCalledTimes(1);
-      expect(resultado).toEqual({ ...persona, telefono: '0000000000' });
+      expect(resultado).toEqual({ ...persona, telefono: '0987654321' });
     });
 
     it('C08: no actualiza si la persona no existe', async () => {
