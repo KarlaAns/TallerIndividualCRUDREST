@@ -6,6 +6,7 @@ import pg from 'pg';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PersonaModule } from './persona/persona.module.js';
+import { RolModule } from './rol/rol.module.js';
 
 // PostgreSQL en Docker trabaja en UTC: las columnas TIMESTAMP (sin zona) se leen
 // como UTC para que las fechas no salgan con 5 h de desfase.
@@ -44,6 +45,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     }),
 
     PersonaModule,
+    RolModule,
   ],
   controllers: [AppController],
   providers: [AppService],
