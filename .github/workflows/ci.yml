@@ -116,10 +116,11 @@ jobs:
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v6
-      - name: Configurar Node 22
+      # Node 24.9+: Jest en modo ESM necesita require(esm) para las librerias CommonJS de auth
+      - name: Configurar Node 24
         uses: actions/setup-node@v7
         with:
-          node-version: '22'
+          node-version: '24'
           cache: npm
           cache-dependency-path: backend/package-lock.json
       - name: Instalar dependencias exactas
