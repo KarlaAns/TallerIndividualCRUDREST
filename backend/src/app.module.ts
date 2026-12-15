@@ -7,6 +7,7 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { PersonaModule } from './persona/persona.module.js';
 import { RolModule } from './rol/rol.module.js';
+import { AuthModule } from './auth/auth.module.js';
 
 // PostgreSQL en Docker trabaja en UTC: las columnas TIMESTAMP (sin zona) se leen
 // como UTC para que las fechas no salgan con 5 h de desfase.
@@ -26,11 +27,11 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
         type: 'postgres',
-        host: 'localhost',
-        port: 5434,
-        username: 'biblioteca',
+        host: config.get<string>('DB_HOST') ?? 'localhost',
+        port: Number(config.get<string>('DB_PORT') ?? 5434),
+        username: config.get<string>('DB_USER') ?? 'biblioteca',
         password: config.get<string>('POSTGRES_PASSWORD'),
-        database: 'biblioteca_db',
+        database: config.get<string>('DB_NAME') ?? 'biblioteca_db',
         autoLoadEntities: true,
         // Las tablas ya existen (database/01_schema.sql); TypeORM no las modifica
         synchronize: false,
@@ -46,6 +47,7 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
     PersonaModule,
     RolModule,
+    AuthModule,
   ],
   controllers: [AppController],
   providers: [AppService],
