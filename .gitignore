@@ -3,3 +3,9 @@ node_modules/
 dist/
 *.tsbuildinfo
 coverage/
+
+lab04-kit/
+
+*.lab04.bak
+
+backend/coverage/
