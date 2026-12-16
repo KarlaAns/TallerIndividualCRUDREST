@@ -87,7 +87,7 @@ jobs:
         run: npm run test:integration
 
   integrar-auth:
-    needs: validar-backend
+    needs: integracion-postgresql
     name: Integración HTTP con PostgreSQL (Lab 04)
     runs-on: ubuntu-latest
     defaults:
@@ -98,7 +98,7 @@ jobs:
         image: postgres:17
         env:
           POSTGRES_USER: biblioteca
-          POSTGRES_PASSWORD: ci_solo_pruebas_2026
+          POSTGRES_PASSWORD: ${{ secrets.DB_TEST_PASSWORD }}
           POSTGRES_DB: biblioteca_test
         ports:
           - 5434:5432
@@ -106,7 +106,7 @@ jobs:
           --health-cmd "pg_isready -U biblioteca -d biblioteca_test"
           --health-interval 10s --health-timeout 5s --health-retries 10
     env:
-      POSTGRES_PASSWORD: ci_solo_pruebas_2026
+      POSTGRES_PASSWORD: ${{ secrets.DB_TEST_PASSWORD }}
       JWT_SECRET: solo_ci_clave_jwt_de_prueba_larga_y_no_secreta_2026
       OTP_PEPPER: solo_ci_pepper_de_prueba_largo_y_no_secreto_2026
       DB_HOST: 127.0.0.1
